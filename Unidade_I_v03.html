@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zero ou dado ausente? | Microflow Studio</title>
+<link id="mf-favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b776f'/%3E%3Cpath d='M16 43V21l16 13 16-13v22M32 34v15' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script id="mf-theme">document.documentElement.classList.add('js');try{if(localStorage.getItem('microflow-theme-v1')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style id="mf-base">
+:root{color-scheme:light;--bg:#f3f7f6;--surface:#fff;--ink:#142f38;--muted:#536a70;--line:#cfdfdc;--accent:#0b776f;--on-accent:#fff;--tint:#e0f3ed;--navy:#102b36;--mint:#79e4c4;--hero-text:#d2e7e4;--good:#146947;--good-bg:#e3f5e9;--warn:#875020;--warn-bg:#fff1d9;--focus:#087d90;--radius:20px;--shadow:0 12px 36px #102b360a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f2027;--surface:#172f38;--ink:#e8f4f2;--muted:#b5c9cb;--line:#39545b;--accent:#79e4c4;--on-accent:#102b36;--tint:#203f40;--good:#94e4ac;--good-bg:#234b3c;--warn:#ffcf8c;--warn-bg:#503b29;--focus:#9cf5de;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button,a,input,textarea,summary{-webkit-tap-highlight-color:transparent}button,summary{cursor:pointer}a{color:var(--accent)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}button{min-height:44px}h1,h2,h3,p{margin:0 0 .65em}h1,h2,h3{line-height:1.18;letter-spacing:-.035em}h1{font-size:clamp(2rem,5vw,3.25rem)}h2{font-size:1.55rem}h3{font-size:1.13rem}p:last-child{margin-bottom:0}.muted{color:var(--muted)}.small{font-size:.88rem}.eyebrow{font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.wrap{width:min(1040px,calc(100% - 40px));margin:auto}.top{border-bottom:1px solid var(--line);background:var(--surface)}.top .wrap{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-size:1.1rem;font-weight:800;letter-spacing:-.04em}.brand svg{width:42px;height:42px;flex:none}.brand span{color:var(--accent)}.hero{background:var(--navy);color:white;padding:clamp(24px,5vw,48px);border-radius:28px;position:relative;overflow:hidden;margin:28px 0 20px}.hero:after{content:"";width:200px;height:200px;border:1px solid var(--mint);border-radius:42px;position:absolute;right:-80px;top:-80px;transform:rotate(27deg);opacity:.25;pointer-events:none}.hero p{color:var(--hero-text);max-width:620px}.hero .eyebrow{color:var(--mint)}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,28px);box-shadow:var(--shadow);min-width:0;scroll-margin-top:16px}.stack>*+*{margin-top:16px}.chip{display:inline-flex;align-items:center;background:var(--tint);color:var(--accent);font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:999px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none;min-height:44px;max-width:100%;white-space:normal}.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.btn:hover:not(:disabled){border-color:var(--accent)}.stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.step{display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;font-size:.82rem;overflow-wrap:anywhere}.step b{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted)}.step[aria-current=step] b,.step.done b{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.step[aria-current=step]{font-weight:700}.meter{width:100%;height:12px;display:block;border:0;border-radius:999px;overflow:hidden;background:var(--line);accent-color:var(--accent)}.meter::-webkit-progress-bar{background:var(--line)}.meter::-webkit-progress-value{background:var(--accent);border-radius:999px}.meter::-moz-progress-bar{background:var(--accent);border-radius:999px}.option{display:flex;text-align:left;width:100%;padding:13px 15px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-height:48px;gap:10px;margin:8px 0}.option[aria-pressed=true]{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}.feedback{display:flex;align-items:flex-start;gap:10px;background:var(--good-bg);color:var(--good);padding:14px;border-radius:12px;margin:12px 0}.feedback.review{background:var(--warn-bg);color:var(--warn)}.feedback svg{flex:none;width:22px;height:22px;margin-top:2px}.feedback[hidden], [hidden]{display:none!important}.note{border-left:4px solid var(--accent);background:var(--tint);padding:14px 16px;border-radius:0 12px 12px 0}.metric{font-size:2rem;font-weight:800;letter-spacing:-.06em}.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:24px;height:24px;accent-color:var(--accent);flex:none}details{border:1px solid var(--line);border-radius:12px;padding:0 14px}summary{padding:12px 0;min-height:44px;font-weight:700}details p{padding-bottom:10px}textarea{display:block;width:100%;min-height:100px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px;resize:vertical}.data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.datum{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-wrap:anywhere}.datum strong{display:block;font-size:1.4rem}.code{background:var(--navy);color:var(--hero-text);padding:16px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace}.swatch{height:48px;border-radius:10px;background:var(--swatch);border:1px solid var(--line)}footer{margin-top:32px;border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.9rem}.js-only{display:none!important}.js .js-only{display:revert!important}.js .row.js-only,.js .check.js-only,.js .feedback.js-only{display:flex!important}.js .reading-only{display:none!important}.js .js-only[hidden]{display:none!important}code{overflow-wrap:anywhere}.skip{position:absolute;left:10px;top:-100px}.skip:focus{top:10px;z-index:5;background:var(--surface);padding:12px}@media(max-width:620px){.wrap{width:calc(100% - 24px)}.grid{grid-template-columns:1fr}.data{grid-template-columns:1fr}.hero{border-radius:20px}.brand{font-size:1rem;gap:8px}.brand svg{width:34px;height:34px}.step{font-size:.75rem}.card{border-radius:16px}.top .btn{padding:8px 10px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<style id="mf-atividade">
+.shift-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.shift-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:left;min-height:92px;width:100%}
+.shift-btn:hover{border-color:var(--accent)}
+.shift-btn[aria-pressed="true"]{background:var(--tint);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.shift-btn strong{font-size:1.35rem;line-height:1.15;letter-spacing:-.04em}
+.shift-detail{margin-top:10px}
+.q-block{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.q-block+.q-block{margin-top:14px}
+.q-title{font-weight:700;margin-bottom:8px}
+.option{align-items:center}
+.option .opt-badge{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:.8rem;font-weight:800;flex:none}
+.option[aria-pressed="true"] .opt-badge{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.actions-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.section-tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--accent)}
+@media(max-width:620px){.shift-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir ao conteúdo</a>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b776f"/><path d="M16 43V21l16 13 16-13v22M32 34v15" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="21" r="3.5" fill="#79e4c4"/><circle cx="48" cy="21" r="3.5" fill="#79e4c4"/></svg>
+      <div>microflow<span> studio</span></div>
+    </div>
+    <button class="btn js-only" id="theme" type="button" aria-pressed="false">Tema escuro</button>
+  </div>
+</header>
+
+<main id="main" class="wrap stack">
+  <section class="hero">
+    <p class="eyebrow">Unidade I · Fundamentos de qualidade de dados · Exemplo fictício</p>
+    <h1>Zero ou dado ausente?</h1>
+    <p>Reconheça dados ausentes em registros e evite conclusões que não sejam sustentadas pelos valores disponíveis.</p>
+    <div class="row">
+      <span class="chip">Duração estimada: 4 minutos</span>
+      <span class="chip">Atividade guiada</span>
+      <span class="chip">Dados fictícios</span>
+    </div>
+  </section>
+
+  <section class="card reading-only" aria-label="Modo simplificado">
+    <h2>Modo simplificado</h2>
+    <p>O conteúdo e as respostas comentadas permanecem disponíveis em leitura. Para interagir e salvar seu progresso localmente, abra este arquivo com o JavaScript ativado.</p>
+  </section>
+
+  <section class="card" id="progresso" aria-labelledby="percurso-titulo">
+    <div class="row between">
+      <div>
+        <p class="eyebrow muted">Acompanhamento</p>
+        <h2 id="percurso-titulo">Seu percurso</h2>
+      </div>
+      <span class="chip" id="status-chip">Não iniciada</span>
+    </div>
+    <div class="js-only">
+      <div class="row between" style="margin-top:8px">
+        <strong id="progress-text" aria-live="polite">0 de 3 etapas concluídas</strong>
+        <strong id="percent">0%</strong>
+      </div>
+      <progress class="meter" id="meter" max="3" value="0" aria-label="Progresso da atividade"></progress>
+      <div class="stepper" aria-label="Etapas da atividade">
+        <div class="step" id="s0" aria-current="step"><b>1</b><strong>Explorar</strong><span>Atual</span></div>
+        <div class="step" id="s1"><b>2</b><strong>Praticar</strong><span>Pendente</span></div>
+        <div class="step" id="s2"><b>3</b><strong>Concluir</strong><span>Pendente</span></div>
+      </div>
+      <p class="small muted" id="storage-note" hidden>Não foi possível salvar o progresso neste navegador.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="etapa1-titulo">
+    <p class="section-tag">Etapa 1 de 3</p>
+    <h2 id="etapa1-titulo">Explore os três registros fictícios</h2>
+    <p>Analise os atendimentos registrados em um dia fictício de operação. Selecione cada turno para verificar o significado do valor.</p>
+
+    <div class="shift-grid js-only" role="group" aria-label="Turnos de atendimento">
+      <button type="button" class="shift-btn" data-shift="manha" aria-pressed="false">
+        <span class="small muted">Manhã</span>
+        <strong>12</strong>
+        <span>atendimentos</span>
+      </button>
+      <button type="button" class="shift-btn" data-shift="tarde" aria-pressed="false">
+        <span class="small muted">Tarde</span>
+        <strong>0</strong>
+        <span>atendimentos</span>
+      </button>
+      <button type="button" class="shift-btn" data-shift="noite" aria-pressed="false">
+        <span class="small muted">Noite</span>
+        <strong>n/d</strong>
+        <span>não disponível</span>
+      </button>
+    </div>
+
+    <div class="note shift-detail js-only" id="shift-info" aria-live="polite">Selecione um turno acima para conferir a interpretação do registro.</div>
+
+    <div class="data reading-only" style="margin-top:12px">
+      <div class="datum"><span class="small muted">Manhã</span><strong>12</strong>Observação conhecida</div>
+      <div class="datum"><span class="small muted">Tarde</span><strong>0</strong>Valor igual a zero observado</div>
+      <div class="datum"><span class="small muted">Noite</span><strong>n/d</strong>Informação ausente</div>
+    </div>
+
+    <p class="note" style="margin-top:14px">Um valor zero representa uma quantidade observada igual a zero. Um valor <strong>n/d</strong> indica que a informação não foi registrada ou não está disponível. Substituir a ausência por zero sem evidência altera o significado do indicador.</p>
+
+    <label class="check js-only" style="margin-top:12px">
+      <input id="chk-explore" type="checkbox">
+      <span>Explorei os registros e identifiquei a diferença entre zero e n/d.</span>
+    </label>
+  </section>
+
+  <section class="card" aria-labelledby="etapa2-titulo">
+    <p class="section-tag">Etapa 2 de 3</p>
+    <h2 id="etapa2-titulo">Interprete os registros</h2>
+    <p>Responda às duas questões com base nos dados disponíveis dos três turnos.</p>
+
+    <div class="q-block">
+      <p class="q-title">1. Qual turno não possui dados?</p>
+      <div class="js-only" role="group" aria-label="Questão 1: Qual turno não possui dados?">
+        <button type="button" class="option" data-q1="manha" aria-pressed="false"><span class="opt-badge">A</span><span>Manhã (12 atendimentos)</span></button>
+        <button type="button" class="option" data-q1="tarde" aria-pressed="false"><span class="opt-badge">B</span><span>Tarde (0 atendimentos)</span></button>
+        <button type="button" class="option" data-q1="noite" aria-pressed="false"><span class="opt-badge">C</span><span>Noite (n/d)</span></button>
+      </div>
+      <div id="fb-q1" class="feedback js-only" role="status" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3h.01"/></svg>
+        <span id="fb-q1-text"></span>
+      </div>
+      <p class="reading-only note">Resposta comentada: C (Noite). O marcador n/d indica ausência de informação, diferente da tarde, onde zero foi observado.</p>
+    </div>
+
+    <div class="q-block">
+      <p class="q-title">2. É possível afirmar que o total diário foi exatamente 12?</p>
+      <div class="js-only" role="group" aria-label="Questão 2: É possível afirmar que o total diário foi exatamente 12?">
+        <button type="button" class="option" data-q2="sim" aria-pressed="false"><span class="opt-badge">A</span><span>Sim, pois 12 mais 0 resulta em 12.</span></button>
+        <button type="button" class="option" data-q2="nao" aria-pressed="false"><span class="opt-badge">B</span><span>Não, pois o número de atendimentos da noite não é conhecido.</span></button>
+      </div>
+      <div id="fb-q2" class="feedback js-only" role="status" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3h.01"/></svg>
+        <span id="fb-q2-text"></span>
+      </div>
+      <p class="reading-only note">Resposta comentada: B (Não). A soma dos turnos com dados disponíveis é 12, mas o turno da noite permanece desconhecido.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="etapa3-titulo">
+    <p class="section-tag">Etapa 3 de 3</p>
+    <h2 id="etapa3-titulo">Registre uma conclusão fundamentada</h2>
+    <p>Selecione uma síntese pronta ou escreva sua conclusão com base apenas nos registros fornecidos, depois compare com a resposta comentada.</p>
+
+    <div class="js-only">
+      <div role="group" aria-label="Modelos de síntese" style="margin-bottom:12px">
+        <button type="button" class="option" data-preset="completa" aria-pressed="false"><span class="opt-badge">1</span><span>Foram registrados 12 atendimentos nos turnos disponíveis; o total do dia não pode ser determinado.</span></button>
+        <button type="button" class="option" data-preset="parcial" aria-pressed="false"><span class="opt-badge">2</span><span>O total do dia foi 12 atendimentos porque n/d equivale a zero.</span></button>
+      </div>
+      <label for="conclusao" class="small" style="display:block;font-weight:700;margin-bottom:6px">Sua conclusão</label>
+      <textarea id="conclusao" placeholder="Escreva ou ajuste sua conclusão aqui..."></textarea>
+      <div class="actions-bar">
+        <button type="button" class="btn primary" id="comparar">Comparar com resposta comentada</button>
+        <button type="button" class="btn" id="reset">Reiniciar atividade</button>
+      </div>
+      <div class="note" id="resposta-comentada" hidden style="margin-top:14px">
+        <strong>Resposta comentada:</strong> foram registrados 12 atendimentos nos turnos com informação disponível; o total diário não pode ser determinado com os dados fornecidos.
+      </div>
+      <div class="feedback" id="completion" role="status" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        <span id="completion-text"><strong>Atividade concluída.</strong> Você percorreu as três etapas e comparou sua conclusão.</span>
+      </div>
+    </div>
+
+    <div class="reading-only note" style="margin-top:12px">
+      <strong>Resposta comentada:</strong> foram registrados 12 atendimentos nos turnos com informação disponível; o total diário não pode ser determinado com os dados fornecidos.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row between">
+    <strong>Microflow Studio</strong>
+    <span>Demonstração com dados fictícios · Unidade I</span>
+  </div>
+</footer>
+<script id="mf-init">
+(()=>{
+  const $=id=>document.getElementById(id);
+  const themeBtn=$('theme');
+  const syncTheme=()=>{
+    const dark=document.documentElement.dataset.theme==='dark';
+    themeBtn.textContent=dark?'Tema claro':'Tema escuro';
+    themeBtn.setAttribute('aria-pressed',String(dark));
+  };
+  syncTheme();
+  themeBtn.addEventListener('click',()=>{
+    document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('microflow-theme-v1',document.documentElement.dataset.theme)}catch(e){}
+    syncTheme();
+  });
+
+  const shiftDetails={
+    manha:'Manhã (12 atendimentos): representa uma observação conhecida e registrada.',
+    tarde:'Tarde (0 atendimentos): representa uma quantidade conhecida igual a zero, não ausência de registro.',
+    noite:'Noite (n/d): indica dado ausente ou não disponível. Não equivale a zero.'
+  };
+  const presets={
+    completa:'Foram registrados 12 atendimentos nos turnos disponíveis; o total do dia não pode ser determinado com os dados fornecidos.',
+    parcial:'O total do dia foi 12 atendimentos porque o valor n/d equivale a zero.'
+  };
+  const key='microflow-dados-ausentes-zero-v1';
+  const emptyState=()=>({shift:'',explored:false,q1:'',q2:'',preset:'',draft:'',compared:false});
+  let state=emptyState();
+  try{
+    const saved=JSON.parse(localStorage.getItem(key)||'null');
+    if(saved&&typeof saved==='object'){
+      state={
+        shift:shiftDetails[saved.shift]?saved.shift:'',
+        explored:saved.explored===true,
+        q1:['manha','tarde','noite'].includes(saved.q1)?saved.q1:'',
+        q2:['sim','nao'].includes(saved.q2)?saved.q2:'',
+        preset:presets[saved.preset]?saved.preset:'',
+        draft:typeof saved.draft==='string'?saved.draft:'',
+        compared:saved.compared===true
+      };
+    }
+  }catch(e){}
+
+  function persist(){
+    try{localStorage.setItem(key,JSON.stringify(state))}
+    catch(e){$('storage-note').hidden=false}
+  }
+
+  function render(save=true){
+    document.querySelectorAll('[data-shift]').forEach(btn=>{
+      btn.setAttribute('aria-pressed',String(btn.dataset.shift===state.shift));
+    });
+    $('shift-info').textContent=state.shift?shiftDetails[state.shift]:'Selecione um turno acima para conferir a interpretação do registro.';
+    $('chk-explore').checked=state.explored;
+
+    document.querySelectorAll('[data-q1]').forEach(btn=>{
+      btn.setAttribute('aria-pressed',String(btn.dataset.q1===state.q1));
+    });
+    const fb1=$('fb-q1');
+    fb1.hidden=!state.q1;
+    if(state.q1){
+      const ok1=state.q1==='noite';
+      fb1.classList.toggle('review',!ok1);
+      $('fb-q1-text').textContent=ok1
+        ?'Isso mesmo! O turno da noite está marcado como n/d, o que significa dado não disponível.'
+        :'Vamos revisar: zero na tarde indica observação conhecida de zero atendimentos. A ausência de dados ocorre na noite (n/d).';
+    }
+
+    document.querySelectorAll('[data-q2]').forEach(btn=>{
+      btn.setAttribute('aria-pressed',String(btn.dataset.q2===state.q2));
+    });
+    const fb2=$('fb-q2');
+    fb2.hidden=!state.q2;
+    if(state.q2){
+      const ok2=state.q2==='nao';
+      fb2.classList.toggle('review',!ok2);
+      $('fb-q2-text').textContent=ok2
+        ?'Isso mesmo! Como os dados da noite não estão disponíveis, o total diário não pode ser determinado.'
+        :'Vamos revisar: a soma dos turnos disponíveis é 12, mas substituir n/d por zero sem evidência distorce o total real do dia.';
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(btn=>{
+      btn.setAttribute('aria-pressed',String(btn.dataset.preset===state.preset));
+    });
+    $('conclusao').value=state.draft;
+    $('comparar').disabled=!state.draft.trim();
+    $('resposta-comentada').hidden=!state.compared;
+
+    const done=[state.explored,Boolean(state.q1&&state.q2),state.compared&&Boolean(state.draft.trim())];
+    const count=done.filter(Boolean).length;
+    const next=done.indexOf(false);
+    $('meter').value=count;
+    $('percent').textContent=Math.round(count/3*100)+'%';
+    $('progress-text').textContent=count+' de 3 etapas concluídas';
+    $('status-chip').textContent=count===3?'Concluída':count>0?'Em andamento':'Não iniciada';
+    done.forEach((ok,i)=>{
+      const el=$('s'+i);
+      el.classList.toggle('done',ok);
+      if(i===next)el.setAttribute('aria-current','step');
+      else el.removeAttribute('aria-current');
+      el.querySelector('b').textContent=ok?'✓':String(i+1);
+      el.querySelector('span').textContent=ok?'Concluída':i===next?'Atual':'Pendente';
+    });
+    $('completion').hidden=count!==3;
+    if(save)persist();
+  }
+
+  document.querySelectorAll('[data-shift]').forEach(btn=>btn.addEventListener('click',()=>{
+    state.shift=btn.dataset.shift;
+    render();
+  }));
+  $('chk-explore').addEventListener('change',e=>{
+    state.explored=e.target.checked;
+    if(!state.explored)state.compared=false;
+    render();
+  });
+  document.querySelectorAll('[data-q1]').forEach(btn=>btn.addEventListener('click',()=>{
+    state.q1=btn.dataset.q1;
+    state.compared=false;
+    render();
+  }));
+  document.querySelectorAll('[data-q2]').forEach(btn=>btn.addEventListener('click',()=>{
+    state.q2=btn.dataset.q2;
+    state.compared=false;
+    render();
+  }));
+  document.querySelectorAll('[data-preset]').forEach(btn=>btn.addEventListener('click',()=>{
+    state.preset=btn.dataset.preset;
+    state.draft=presets[state.preset];
+    state.compared=false;
+    render();
+  }));
+  $('conclusao').addEventListener('input',e=>{
+    state.draft=e.target.value;
+    if(!state.draft.trim())state.compared=false;
+    render();
+  });
+  $('comparar').addEventListener('click',()=>{
+    if(!state.draft.trim())return;
+    state.compared=true;
+    render();
+  });
+  $('reset').addEventListener('click',()=>{
+    state=emptyState();
+    render();
+    $('chk-explore').focus();
+  });
+
+  render(false);
+})();
+</script></body></html>
